@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boba Gen — Boba, Tea & Snacks in San Francisco</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf4f6;--surface:#fff;--ink:#2a1830;--muted:#7a6680;--gold:#9a6b1f;--pink:#c0608f;--line:#eadbe2;--hero1:#2a1830;--hero2:#5a2d57;--on-hero:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10101a;--surface:#191926;--ink:#f3eaf2;--muted:#a897ad;--gold:#d4aa62;--pink:#e49bc0;--line:#2c2a3d;--hero1:#10101a;--hero2:#3a2040}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10101a;--surface:#191926;--ink:#f3eaf2;--muted:#a897ad;--gold:#d4aa62;--pink:#e49bc0;--line:#2c2a3d;--hero1:#10101a;--hero2:#3a2040}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5;min-height:100%}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1040px;margin:0 auto;padding:.8rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;display:flex;align-items:center;gap:.5rem}
+.brand svg{width:34px;height:34px}.brand b{color:var(--pink)}
+nav{display:flex;gap:.3rem}
+nav a{padding:.45rem .95rem;border-radius:30px;font-size:.9rem;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--ink)}nav a.on{background:var(--ink);color:var(--bg)}
+.sub{max-width:1040px;margin:0 auto;padding:0 1.2rem .8rem;display:flex;gap:.4rem;overflow-x:auto}
+.sub a{flex-shrink:0;padding:.4rem .9rem;border:1px solid var(--line);border-radius:30px;font-size:.82rem;font-weight:500;background:var(--surface);color:var(--muted)}
+.sub a.on{border-color:var(--pink);color:var(--pink)}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--on-hero);text-align:center;padding:3.5rem 1.2rem 4rem}
+.hero svg{width:130px;height:130px;margin-bottom:1rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.1}
+.hero h1 em{color:#e9c27d;font-style:normal}
+.hero p{max-width:520px;margin:1rem auto 1.8rem;opacity:.85}
+.btn{display:inline-block;background:#e9c27d;color:#2a1830;font-weight:700;padding:.85rem 1.8rem;border-radius:50px;font-size:.95rem}
+.wrap{max-width:1040px;margin:0 auto;padding:2.4rem 1.2rem 4rem}
+h2.t{font-family:'Playfair Display',serif;font-size:1.7rem;margin-bottom:.3rem}
+.lead{color:var(--muted);margin-bottom:1.6rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.4rem;transition:.2s}
+.cat:hover{transform:translateY(-3px);border-color:var(--pink)}
+.cat .e{font-size:2rem}.cat h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin:.4rem 0 .15rem}
+.cat p{font-size:.85rem;color:var(--muted)}
+.cat .from{margin-top:.6rem;font-size:.8rem;color:var(--gold);font-weight:700}
+.sec{margin-bottom:2rem}
+.sec h3{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:.4rem;margin-bottom:.5rem}
+.row{display:flex;align-items:baseline;gap:.6rem;padding:.55rem 0;border-bottom:1px dotted var(--line)}
+.row .n{font-weight:500}.row .dots{flex:1}
+.row .p{font-weight:700;color:var(--pink);font-variant-numeric:tabular-nums}
+.hot{font-size:.68rem;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:8px;padding:0 .35rem;margin-left:.4rem;vertical-align:middle}
+.note{margin-top:1.2rem;padding:1rem 1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;font-size:.85rem;color:var(--muted)}
+.note b{color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.5rem}
+.box h3{font-family:'Playfair Display',serif;margin-bottom:.6rem}
+footer{border-top:1px solid var(--line);text-align:center;padding:1.6rem 1.2rem;color:var(--muted);font-size:.82rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#home"><span id="logo"></span>Boba <b>Gen</b></a>
+    <nav><a href="#home" data-n="home">Home</a><a href="#classics" data-n="menu">Menu</a><a href="#visit" data-n="visit">Visit</a></nav>
+  </div>
+  <div class="sub" id="sub" hidden></div>
+</header>
+<main id="main"></main>
+<footer>© Boba Gen · San Francisco, California</footer>
+
+<script>
+const PIG='<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="22" cy="26" rx="14" ry="17" transform="rotate(-25 22 26)" fill="#d48fb8"/><ellipse cx="78" cy="26" rx="14" ry="17" transform="rotate(25 78 26)" fill="#d48fb8"/><circle cx="50" cy="52" r="38" fill="#e7a6c9" stroke="#fff" stroke-width="3"/><ellipse cx="50" cy="62" rx="16" ry="12" fill="#c77aa6"/><circle cx="44" cy="62" r="2.6" fill="#5a2d57"/><circle cx="56" cy="62" r="2.6" fill="#5a2d57"/><circle cx="36" cy="44" r="4" fill="#2a1830"/><circle cx="64" cy="44" r="4" fill="#2a1830"/></svg>';
+document.getElementById('logo').innerHTML=PIG;
+
+// item: [name, price, hotAvailable]
+const MENU=[
+{id:'classics',label:'Classics & Coffee',e:'🍵',blurb:'Simple, clean teas and cold brew.',secs:[
+ ['Gen Gen Classic',[['Green Tea',3.75],['Black Tea',3.75],['Roasted Oolong Tea',3.75],['Thai Iced Tea',5.25]]],
+ ['Coffee',[['Cold Brew (12oz)',3.00],['Mocha Slush',6.75]]]]},
+{id:'milk-tea',label:'Milk Tea',e:'🥛',blurb:'Fourteen creamy flavors, from classic to taro.',secs:[
+ ['Gen Gen Milk Tea',[['Regular Milk Tea',5.25,1],['Jasmine Milk Tea',5.25,1],['Roasted Oolong Milk Tea',5.25,1],['Lychee Milk Tea',5.75],['Mango Milk Tea',5.75],['Honey Milk Tea',5.75,1],['Passion Fruit Milk Tea',5.75],['Rose Milk Tea',5.75,1],['Peach Milk Tea',5.75],['Ginger Milk Tea',5.75,1],['Coffee Milk Tea',6.25],['Matcha Milk Tea',6.25,1],['Taro Milk Tea',6.25,1],['Lavender Milk Tea',6.25,1]]]]},
+{id:'fruit-tea',label:'Fruit & Green Tea',e:'🍃',blurb:'Bright, refreshing fruit teas.',secs:[
+ ['Gen Gen Tea',[['Passion Fruit Green Tea',5.75],['Blueberry Green Tea',5.75],['Grapefruit Green Tea',7.50],['Mango Green Tea',5.75],['Strawberry Black Tea',5.75],['Lychee Green Tea',5.75],['Honey Green Tea',5.75,1],['Red Guava Green Tea',5.75],['White Peach Green Tea',5.75],['Rosy Mango Peach Tea',5.75],['Rose Garden Tea',5.75],['Lemon Green Tea',5.75],['Citrus Green Tea',5.75,1]]]]},
+{id:'slushy-yakult',label:'Slushy & Yakult',e:'🧊',blurb:'Icy slushes and tangy Yakult drinks.',secs:[
+ ['Icy Slushy',[['Icy Mango',6.25],['Icy Strawberry',6.25],['Icy Pineapple',6.25],['Icy Grapefruit',6.25],['Icy Blueberry',6.25],['Icy Lychee',6.25],['Icy Passion Fruit',6.25],['Taro Milk Slush',7.50]]],
+ ['Yakult',[['Grapefruit Yakult',7.50],['Green Tea Yakult',6.75],['Lemon Yakult',7.00]]]]},
+{id:'fresh-milk-tops',label:'Fresh Milk & Tops',e:'☁️',blurb:'Fresh milk drinks and cream or cheese tops.',secs:[
+ ['Fresh Milk',[['Brown Sugar Boba Fresh Milk',6.50],['Sesame Boba Fresh Milk',6.50],['Brown Sugar Taro Fresh Milk',7.25],['Brown Sugar Matcha Fresh Milk',7.50],['Brown Sugar Grass Jelly & Agar Fresh Milk',7.50]]],
+ ['Milky Top',[['Milky Strawberry Cream Top',7.50],['Milky Mango Cream Top',7.50],['Milky Blueberry Cream Top',7.50],['Milky Matcha Cream Top',7.50]]],
+ ['Cheese / Cream Top',[['Classic Top',6.50],['Strawberry Black Tea Top',6.75],['Mango Green Tea Top',6.75],['Premium White Peach Oolong Top',7.25],['Premium Four Season Top',7.25],['Premium Rose Ceylon Top',7.25],['Premium High Mountain Oolong Top',7.25],['Premium Rose Tie Guan Yin Top',7.25],['Osmanthus Oolong Top',7.25],['Matcha Top',7.25]]]]},
+{id:'snacks',label:'Snacks',e:'🍢',blurb:'Something to nibble with your drink.',secs:[
+ ['Snacks',[['Eggette (original flavored)',5.00],['Curry Fishball (6pcs)',5.25],['Mixed Sauce Rice Roll',6.00],['Spam Musubi (1pc)',3.25]]]]}
+];
+const $=id=>document.getElementById(id), money=n=>'$'+n.toFixed(2);
+const minPrice=c=>Math.min(...c.secs.flatMap(s=>s[1].map(i=>i[1])));
+const count=c=>c.secs.reduce((a,s)=>a+s[1].length,0);
+
+function home(){
+  return `<section class="hero">${PIG}<h1>Sip something <em>Gen Gen</em> good</h1>
+  <p>Milk teas, fruit teas, slushes, cream tops and snacks, made fresh in San Francisco.</p>
+  <a class="btn" href="#milk-tea">Explore the menu</a></section>
+  <div class="wrap"><h2 class="t">Browse the menu</h2><p class="lead">Pick a category to see every drink and price.</p>
+  <div class="cards">${MENU.map(c=>`<a class="cat" href="#${c.id}"><div class="e">${c.e}</div><h3>${c.label}</h3><p>${c.blurb}</p><div class="from">${count(c)} items · from ${money(minPrice(c))}</div></a>`).join('')}</div></div>`;
+}
+function menu(c){
+  return `<div class="wrap"><h2 class="t">${c.e} ${c.label}</h2><p class="lead">${c.blurb}</p>`+
+  c.secs.map(([t,items])=>`<div class="sec"><h3>${t}</h3>`+items.map(i=>`<div class="row"><span class="n">${i[0]}${i[2]?'<span class="hot">HOT</span>':''}</span><span class="dots"></span><span class="p">${money(i[1])}</span></div>`).join('')+'</div>').join('')+
+  `<div class="note"><b>Good to know:</b> drinks marked HOT can be made hot for +$0.50. Toppings: Boba, Aloe, Grass Jelly, Red Bean or Egg Pudding +$0.75; Agar Boba or Coffee Jelly +$1.00. Ice levels: Regular, Less, or No Ice.</div></div>`;
+}
+function visit(){
+  return `<div class="wrap"><h2 class="t">Visit Boba Gen</h2><p class="lead">Come say hi in San Francisco, California.</p>
+  <div class="two"><div class="box"><h3>📍 Location</h3><p>San Francisco, California</p><p style="color:var(--muted);margin-top:.4rem">Full address coming soon.</p></div>
+  <div class="box"><h3>🕒 Hours</h3><p style="color:var(--muted)">Hours coming soon.</p></div>
+  <div class="box"><h3>🧋 Make it yours</h3><p style="color:var(--muted)">Choose your sweetness, ice level and toppings at the counter. Hot drinks available on select teas.</p></div></div></div>`;
+}
+function route(){
+  const h=location.hash.slice(1)||'home', c=MENU.find(m=>m.id===h);
+  const name=c?'menu':(h==='visit'?'visit':'home');
+  $('main').innerHTML=c?menu(c):(h==='visit'?visit():home());
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===name));
+  const sub=$('sub');sub.hidden=!c;
+  sub.innerHTML=MENU.map(m=>`<a href="#${m.id}" class="${c&&m.id===c.id?'on':''}">${m.label}</a>`).join('');
+  document.title=(c?c.label+' — ':'')+'Boba Gen — San Francisco';
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
